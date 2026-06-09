@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Checker</title>
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0c4191 ;
+    height: 100vh;
+    }
+    .container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+    input, button {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: 1px solid black;
+    background-color:#64afdb ;
+    color: black;
+}
+    #result {
+    font-weight: bold;
+    margin-top: 15px;
+}
+</style>
+<body>
+    <div class="container">
+        <h1>Palindrome Checker</h1>
+        <input type="text" id="text-input" placeholder="Enter text...">
+        <button id="check-btn">Check</button>
+        <p id="result"></p>
+        <div class="footer">Made with ❤️ — Jiya Arshad</div>
+    </div>
+    <script>
+        var textInput = document.getElementById('text-input');
+        var checkBtn = document.getElementById('check-btn');
+        var result = document.getElementById('result');
+
+checkBtn.addEventListener('click', () => {
+        var text = textInput.value;
+    if (text === '') {
+        alert('Please input a value');
+        return;
+    }
+        var cleanedText = text.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+        var reversedText = cleanedText.split('').reverse().join('');
+    
+    if (cleanedText === reversedText) {
+        result.innerText = `${text} is a palindrome!`;
+        result.style.color = 'green';
+    } else {
+        result.innerText = `${text} is not a palindrome.`;
+        result.style.color = 'red';
+    }
+});
+    </script>
+</body>
+</html>
